@@ -18,7 +18,7 @@ const eslintConfig = [
       'playwright-report/**',
       'test-results/**',
       'next-env.d.ts',
-      'scripts-*.cjs',
+      'scripts/**/*.cjs',
     ],
   },
   {

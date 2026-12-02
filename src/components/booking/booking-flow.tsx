@@ -200,11 +200,12 @@ export function BookingFlow({
 
   function selectSpecialty(id: string) {
     if (selection.specialtyId === id) return;
+    setDetails(null);
     setSelection({
       specialtyId: id,
       serviceId: null,
       doctorId: null,
-      date: null,
+      date: selection.date,
       startTime: null,
       slotDoctorId: null,
     });
@@ -212,11 +213,11 @@ export function BookingFlow({
 
   function selectService(id: string) {
     if (selection.serviceId === id) return;
+    setDetails(null);
     setSelection((previous) => ({
       ...previous,
       serviceId: id,
       doctorId: null,
-      date: null,
       startTime: null,
       slotDoctorId: null,
     }));
@@ -224,10 +225,10 @@ export function BookingFlow({
 
   function selectDoctor(id: string) {
     if (selection.doctorId === id) return;
+    setDetails(null);
     setSelection((previous) => ({
       ...previous,
       doctorId: id,
-      date: null,
       startTime: null,
       slotDoctorId: null,
     }));
@@ -235,6 +236,7 @@ export function BookingFlow({
 
   function selectDate(dateKey: string) {
     if (selection.date === dateKey) return;
+    setDetails(null);
     setSelection((previous) => ({
       ...previous,
       date: dateKey,
@@ -245,6 +247,7 @@ export function BookingFlow({
   }
 
   function selectSlot(slot: (typeof slotsForSelectedDate)[number]) {
+    setDetails(null);
     setSelection((previous) => ({
       ...previous,
       startTime: slot.startTime,
@@ -312,6 +315,8 @@ export function BookingFlow({
     const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
     const compactDate = selectedSlot.date.replaceAll('-', '').slice(2);
     setBookingId(`NM-DEMO-${compactDate}-${suffix}`);
+    form.reset();
+    setDetails(null);
     setStepIndex(steps.indexOf('confirmation'));
   }
 
@@ -373,7 +378,7 @@ export function BookingFlow({
                 : 'confirmationText',
   );
   const displayDoctor =
-    selection.doctorId === 'any' ? slotDoctor : selectedDoctor ?? null;
+    selection.doctorId === 'any' ? slotDoctor : (selectedDoctor ?? slotDoctor);
   const price = service ? formatCurrency(service.price, locale) : null;
 
   return (
@@ -453,6 +458,7 @@ export function BookingFlow({
                       {notice.type === 'invalid-service' && t('invalidService')}
                       {notice.type === 'invalid-doctor' && t('invalidDoctor')}
                       {notice.type === 'invalid-date' && t('invalidDate')}
+                      {notice.type === 'invalid-time' && t('invalidTime')}
                       {notice.type === 'service-specialty-mismatch' && t('serviceSpecialtyMismatch')}
                       {notice.type === 'doctor-service-mismatch' && t('doctorServiceMismatch')}
                     </li>

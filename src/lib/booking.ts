@@ -1,5 +1,9 @@
-import { getDoctor, getService, getSpecialty } from '@/content';
-import { isDateBeforeToday, isValidDateKey } from '@/lib/slots';
+import { doctors, getDoctor, getService, getSpecialty } from '@/content';
+import {
+  findSlot,
+  generateAvailableSlots,
+  isDateWithinBookingWindow,
+} from '@/lib/slots';
 import type {
   BookingDoctorChoice,
   BookingSearchParams,
@@ -28,6 +32,7 @@ export interface BookingResolutionNotice {
     | 'invalid-service'
     | 'invalid-doctor'
     | 'invalid-date'
+    | 'invalid-time'
     | 'service-specialty-mismatch'
     | 'doctor-service-mismatch';
   raw: string;
@@ -76,10 +81,35 @@ export function resolveBookingParams(
 
   let date: string | null = null;
   if (params.date) {
-    if (isValidDateKey(params.date) && !isDateBeforeToday(params.date, now)) {
+    if (isDateWithinBookingWindow(params.date, now)) {
       date = params.date;
     } else {
       notices.push({ type: 'invalid-date', raw: params.date });
+    }
+  }
+
+  let startTime: string | null = null;
+  let slotDoctorId: string | null = null;
+  if (params.time && service && date) {
+    if (/^\d{2}:\d{2}$/.test(params.time)) {
+      const eligibleDoctors = doctor
+        ? [doctor]
+        : doctors.filter((item) => service.doctorIds.includes(item.id));
+      const slots = generateAvailableSlots(
+        service,
+        eligibleDoctors,
+        doctor?.id ?? 'any',
+        { now },
+      );
+      const slot = findSlot(slots, date, params.time);
+      if (slot) {
+        startTime = slot.startTime;
+        slotDoctorId = slot.doctorId;
+      } else {
+        notices.push({ type: 'invalid-time', raw: params.time });
+      }
+    } else {
+      notices.push({ type: 'invalid-time', raw: params.time });
     }
   }
 
@@ -88,14 +118,15 @@ export function resolveBookingParams(
     serviceId: service?.id ?? null,
     doctorId: doctor?.id ?? null,
     date,
-    startTime: null,
-    slotDoctorId: null,
+    startTime,
+    slotDoctorId,
   };
 
   let step: BookingStep = 'specialty';
   if (selection.specialtyId) step = 'service';
   if (selection.specialtyId && selection.serviceId) step = 'doctor';
   if (selection.specialtyId && selection.serviceId && selection.doctorId) step = 'time';
+  if (startTime) step = 'details';
 
   return { selection, step, notices };
 }

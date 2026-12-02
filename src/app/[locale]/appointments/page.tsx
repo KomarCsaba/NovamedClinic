@@ -41,6 +41,7 @@ export default async function AppointmentsPage({ params, searchParams }: Props) 
     service: first(query.service),
     doctor: first(query.doctor),
     date: first(query.date),
+    time: first(query.time),
   };
   const resolution = resolveBookingParams(search, now);
   const catalog = getBookingCatalog(typedLocale);

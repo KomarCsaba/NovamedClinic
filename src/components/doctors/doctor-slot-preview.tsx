@@ -84,7 +84,7 @@ export function DoctorSlotPreview({ doctor, services, locale }: DoctorSlotPrevie
                 {slots.slice(0, 6).map((slot) => (
                   <Link
                     key={`${slot.date}-${slot.startTime}`}
-                    href={`/${locale}/appointments?specialty=${selectedService.specialtyId}&service=${selectedService.slug}&doctor=${doctor.slug}&date=${slot.date}`}
+                    href={`/${locale}/appointments?specialty=${selectedService.specialtyId}&service=${selectedService.slug}&doctor=${doctor.slug}&date=${slot.date}&time=${slot.startTime}`}
                     className="inline-flex min-h-9 items-center gap-1 rounded-full border border-primary/15 bg-tint px-2.5 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
                     aria-label={`${formatDate(slot.date, locale)} ${slot.startTime}`}
                   >

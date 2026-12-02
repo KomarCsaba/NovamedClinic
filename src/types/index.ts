@@ -184,6 +184,7 @@ export interface BookingSearchParams {
   service?: string;
   doctor?: string;
   date?: string;
+  time?: string;
 }
 
 export interface SearchResult {

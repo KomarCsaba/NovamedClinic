@@ -73,6 +73,26 @@ export function isDemoSlotBusy(doctorId: string, dateKey: string, startTime: str
   return stableHash(`${doctorId}:${dateKey}:${startTime}`) % 7 === 0;
 }
 
+/**
+ * Megadja, ha a jelölt intervallum átfed egy determinisztikusan foglalt
+ * 30 perces cellát. A foglalt cella egyfoglalásos blokkot modellez, ezért
+ * a nála hosszabb vizsgálatok sem kínálhatók fel átfedésben.
+ */
+export function slotOverlapsDemoBusy(
+  doctorId: string,
+  dateKey: string,
+  slotStartMinutes: number,
+  durationMinutes: number,
+): boolean {
+  const slotEndMinutes = slotStartMinutes + durationMinutes;
+  const firstCell = Math.floor(slotStartMinutes / SLOT_INTERVAL_MINUTES) * SLOT_INTERVAL_MINUTES;
+  for (let cell = firstCell; cell < slotEndMinutes; cell += SLOT_INTERVAL_MINUTES) {
+    if (cell + SLOT_INTERVAL_MINUTES <= slotStartMinutes) continue;
+    if (isDemoSlotBusy(doctorId, dateKey, minutesToTime(cell))) return true;
+  }
+  return false;
+}
+
 interface GenerateSlotsOptions {
   now?: Date;
   days?: number;
@@ -103,7 +123,7 @@ export function generateSlotsForDoctor(
       ) {
         const startTime = minutesToTime(start);
         if (!isSlotInFuture(dateKey, startTime, now)) continue;
-        if (isDemoSlotBusy(doctor.id, dateKey, startTime)) continue;
+        if (slotOverlapsDemoBusy(doctor.id, dateKey, start, service.durationMinutes)) continue;
         slots.push({
           date: dateKey,
           startTime,
