@@ -97,7 +97,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                       href={href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.86rem] font-semibold transition hover:bg-surface hover:text-primary xl:px-4',
+                        'inline-flex min-h-11 items-center rounded-full px-3 text-[0.86rem] font-semibold transition hover:bg-surface hover:text-primary',
                         active ? 'bg-tint text-primary' : 'text-ink/80',
                       )}
                     >

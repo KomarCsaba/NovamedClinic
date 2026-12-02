@@ -94,7 +94,8 @@
   }
 
   .display-title {
-    @apply font-display text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.055em] sm:text-6xl lg:text-[4.35rem];
+    /* A legkeskenyebb kijelzőkön a betűméret a szélességhez igazodik, hogy a hosszú szavak kiférjenek. */
+    @apply font-display text-[clamp(2.2rem,11.5vw,2.6rem)] font-semibold leading-[1.03] tracking-[-0.055em] sm:text-6xl lg:text-[4.35rem];
   }
 
   .section-title {

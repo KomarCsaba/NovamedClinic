@@ -34,7 +34,7 @@ export function ButtonLink({
   const classes = cn(variantMap[variant], 'group', className);
   const content = (
     <>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       {withArrow &&
         (external ? (
           <ArrowUpRight
