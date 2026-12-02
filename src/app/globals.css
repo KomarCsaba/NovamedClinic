@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-manrope: 'Manrope', system-ui, sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+  --background: 255 255 255;
+  --surface: 243 247 250;
+  --tint: 232 243 248;
+  --ink: 23 45 56;
+  --muted: 82 107 118;
+  --primary: 23 107 135;
+  --primary-strong: 18 54 71;
+  --navy: 18 54 71;
+  --green: 40 117 92;
+  --sand: 246 242 234;
+  --line: 219 231 237;
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-[-0.03em] text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--primary) / 0.55);
+    outline-offset: 3px;
+    border-radius: 0.35rem;
+  }
+
+  ::selection {
+    background: rgb(var(--primary) / 0.18);
+    color: rgb(var(--ink));
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-muted/80;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-primary;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-green;
+  }
+
+  .display-title {
+    @apply font-display text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.055em] sm:text-6xl lg:text-[4.35rem];
+  }
+
+  .section-title {
+    @apply font-display text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl lg:text-[2.8rem];
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-muted sm:text-[1.18rem];
+  }
+
+  .surface-panel {
+    @apply rounded-4xl border border-line/80 bg-white shadow-soft;
+  }
+
+  .soft-panel {
+    @apply rounded-4xl bg-surface;
+  }
+
+  .icon-tile {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-2xl;
+  }
+
+  .link-arrow {
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline decoration-primary/30 decoration-2 underline-offset-4 transition hover:text-primary-strong hover:decoration-primary-strong;
+  }
+
+  .button-base {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-primary {
+    @apply button-base bg-primary text-white shadow-card hover:-translate-y-0.5 hover:bg-primary-strong;
+  }
+
+  .button-secondary {
+    @apply button-base border border-primary/20 bg-white text-primary hover:-translate-y-0.5 hover:border-primary/40 hover:bg-tint;
+  }
+
+  .button-navy {
+    @apply button-base bg-white text-primary-strong hover:-translate-y-0.5 hover:bg-tint;
+  }
+
+  .button-ghost {
+    @apply button-base text-ink hover:bg-surface;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[0.9rem] font-bold text-ink;
+  }
+
+  .field-control {
+    @apply min-h-12 w-full rounded-2xl border border-line bg-white px-4 py-3 text-[1rem] text-ink shadow-[0_1px_0_rgba(18,54,71,0.03)] transition placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15;
+  }
+
+  .field-error {
+    @apply mt-2 flex items-start gap-1.5 text-sm font-semibold text-[#A83246];
+  }
+
+  .prose-novamed {
+    @apply text-[1.05rem] leading-8 text-muted;
+  }
+
+  .prose-novamed h2 {
+    @apply mb-3 mt-10 text-2xl font-semibold text-ink sm:text-3xl;
+  }
+
+  .prose-novamed h3 {
+    @apply mb-2 mt-8 text-xl font-semibold text-ink;
+  }
+
+  .prose-novamed p {
+    @apply mb-5;
+  }
+
+  .prose-novamed ul {
+    @apply mb-6 space-y-2.5 pl-0;
+  }
+
+  .prose-novamed li {
+    @apply relative pl-7;
+  }
+
+  .prose-novamed li::before {
+    content: '';
+    @apply absolute left-0 top-[0.7rem] h-2 w-2 rounded-full bg-green;
+  }
+
+  .prose-novamed a {
+    @apply font-semibold text-primary underline decoration-primary/30 decoration-2 underline-offset-4 hover:text-primary-strong;
+  }
+
+  .prose-novamed strong {
+    @apply font-bold text-ink;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid-soft {
+    background-image:
+      linear-gradient(to right, rgb(23 107 135 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 107 135 / 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bg-dots-soft {
+    background-image: radial-gradient(rgb(23 107 135 / 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-3 z-[100] -translate-y-24 rounded-full bg-navy px-5 py-3 font-bold text-white shadow-float transition focus:translate-y-0;
+  }
+
+  .table-row-hover {
+    @apply transition-colors hover:bg-tint/55;
+  }
+
+  .demo-watermark {
+    @apply rounded-full border border-primary/15 bg-tint/70 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Finom, nem blokkoló belépő animáció a kezdőképernyőn. */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none;
+  }
+}

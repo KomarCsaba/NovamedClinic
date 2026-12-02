@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.pem
+.env*.local
+.vercel
+*.tsbuildinfo
+*.log
+next-env.d.ts
+playwright-report
+test-results
+coverage
+.npm-cache
+screenshots/*.tmp

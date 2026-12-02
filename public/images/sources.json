@@ -1,0 +1,126 @@
+{
+  "project": "NOVAMED Clinic",
+  "generatedAt": "2026-12-02",
+  "images": [
+    {
+      "file": "/images/clinic/consultation.jpg",
+      "description": "Doctor talking with a patient in a clinic",
+      "photographer": "National Cancer Institute",
+      "source": "https://unsplash.com/photos/doctor-talking-to-patient-in-clinic-tl447mekwuQ",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/assessment.jpg",
+      "description": "Friendly doctor talking to a patient in an office",
+      "photographer": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/doctor-talking-to-patient-in-an-office-IDM3n0LfNCY",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/reception.jpg",
+      "description": "Modern reception desk with a sign overhead",
+      "photographer": "Malcolm Choong",
+      "source": "https://unsplash.com/photos/modern-reception-desk-with-sign-overhead-27zLImvxwV0",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/waiting-room.jpg",
+      "description": "Modern waiting room with chairs",
+      "photographer": "Amy Vosters",
+      "source": "https://unsplash.com/photos/modern-waiting-room-with-chairs-and-inspirational-sign-pxOQ-P97sA8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/ultrasound.jpg",
+      "description": "Clinician in blue gloves operating an ultrasound machine",
+      "photographer": "Elen Sher",
+      "source": "https://unsplash.com/photos/a-person-in-blue-gloves-operating-a-machine-ZL-xUYvkaKM",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/cardiology.jpg",
+      "description": "Medical monitor displaying ECG waveforms",
+      "photographer": "Jair Lázaro",
+      "source": "https://unsplash.com/photos/medical-monitor-displaying-vital-signs-0lrJo37r6Nk",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/dermatology.jpg",
+      "description": "Dermatologist examining a skin mark with a magnifying glass",
+      "photographer": "Bermix Studio",
+      "source": "https://unsplash.com/photos/a-close-up-of-a-person-looking-through-a-magnifying-glass-PNdOpC-6q-I",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/orthopedics.jpg",
+      "description": "Clinician examining a patient leg",
+      "photographer": "yury kirillov",
+      "source": "https://unsplash.com/photos/a-man-getting-his-leg-examined-by-a-doctor-pbUWW-CBoqY",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/ent.jpg",
+      "description": "Doctor examining a patient ear",
+      "photographer": "National Cancer Institute",
+      "source": "https://unsplash.com/photos/a-woman-talking-on-a-cell-phone-next-to-a-man-SgHwUZPqgPQ",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/lab.jpg",
+      "description": "Blood collection tubes in a laboratory rack",
+      "photographer": "Testalize.me",
+      "source": "https://unsplash.com/photos/blood-collection-tubes-in-laboratory-rack-0jE8ynV4mis",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/corridor.jpg",
+      "description": "Empty clinic corridor with benches",
+      "photographer": "Tasha Kostyuk",
+      "source": "https://unsplash.com/photos/empty-hospital-corridor-with-benches-and-doors-Pk-KuizxQv8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    },
+    {
+      "file": "/images/clinic/team.jpg",
+      "description": "Two clinicians reviewing a tablet together",
+      "photographer": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/two-doctors-looking-at-a-tablet-together-2kopEHjST-g",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "accessed": "2026-12-02",
+      "notes": "Free Unsplash photo; downloaded for this fictional demonstration project. No patient data is visible."
+    }
+  ]
+}
